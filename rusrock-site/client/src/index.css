@@ -1,0 +1,270 @@
+@import "https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css";
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222;
+  --accent-color: #fc2d2d;
+  --card-bg: #ffffff;
+  --input-bg: #f5f5f5;
+  --hover-bg: #ffeaea;
+  --success-color: #16a34a; /* зеленый для уведомлений */
+  --error-color: #ef4444;   /* красный для уведомлений */
+  --toast-bg: #111827;      /* по умолчанию темный фон тостов (для светлой темы) */
+  --toast-text: #f9fafb;    /* светлый текст */
+  --transition-speed: 0.3s;
+}
+
+body[data-theme="dark"] {
+  --bg-color: #1a2233;
+  --text-color: #ede9e9;
+  --accent-color: #fc2d2d;
+  --card-bg: #242d3e;
+  --input-bg: #1d2639;
+  --hover-bg: #2e3a56;
+  --toast-bg: #f9fafb;      /* на темной теме тосты светлые */
+  --toast-text: #111827;    /* темный текст */
+}
+
+body[data-theme="light"] {
+  --input-bg: #f5f5f5;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Заголовки */
+h1, h2, h3 {
+  font-family: "Montserrat", sans-serif;
+  color: var(--text-color);
+}
+
+/* Карточки */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, background-color var(--transition-speed);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background-color: var(--hover-bg);
+}
+
+/* Кнопки */
+button {
+  transition: background-color var(--transition-speed), color var(--transition-speed), transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Ссылки */
+a {
+  color: var(--accent-color);
+  transition: color var(--transition-speed);
+}
+
+/* Ссылки */
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+/* Эффект наведения с разными цветами для тем */
+body[data-theme="light"] a:hover {
+  color: #444; /* слегка затемнённый для светлой темы */
+}
+
+body[data-theme="dark"] a:hover {
+  color: #c2c2c2; /* светлый оттенок для тёмной темы */
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* Выровняем размер карточек */
+.grid img {
+  height: 16rem; /* одинаковая высота */
+  object-fit: cover;
+}
+
+/* Затемнение заднего фона при открытии карточки */
+.fixed {
+  backdrop-filter: blur(5px);
+}
+/* Модальное окно альбома */
+.album-modal {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Для разных тем */
+body[data-theme="dark"] .album-modal {
+  background-color: #1e2533; /* глубокий тёмный фон */
+}
+
+body[data-theme="light"] .album-modal {
+  background-color: #ffffff; /* чисто белый */
+}
+/* Футер */
+.footer {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body[data-theme="dark"] .footer {
+  background-color: #121826;
+  color: #f1f1f1;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body[data-theme="light"] .footer {
+  background-color: #fafafa;
+  color: #222;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.album-card.animate-fadeInUp-visible {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Стили для input и textarea */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  color: var(--text-color) !important;
+  background-color: var(--input-bg) !important;
+}
+
+body[data-theme="dark"] input[type="text"],
+body[data-theme="dark"] input[type="email"],
+body[data-theme="dark"] input[type="password"],
+body[data-theme="dark"] input[type="number"],
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+  color: var(--text-color) !important;
+  background-color: var(--input-bg) !important;
+}
+
+body[data-theme="light"] input[type="text"],
+body[data-theme="light"] input[type="email"],
+body[data-theme="light"] input[type="password"],
+body[data-theme="light"] input[type="number"],
+body[data-theme="light"] textarea,
+body[data-theme="light"] select {
+  color: var(--text-color) !important;
+  background-color: var(--input-bg) !important;
+}
+
+/* Стили для placeholder */
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+input[type="number"]::placeholder,
+textarea::placeholder {
+  color: var(--text-color) !important;
+  opacity: 0.6 !important;
+}
+
+/* Стили для input type="file" */
+input[type="file"] {
+  color: var(--text-color) !important;
+  background-color: var(--card-bg) !important;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: var(--accent-color) !important;
+  color: white !important;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  margin-right: 1rem;
+  transition: opacity 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  opacity: 0.9;
+}
+
+/* Стили для select и option */
+select {
+  color: var(--text-color) !important;
+  background-color: var(--input-bg) !important;
+}
+
+option {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+}
+
+body[data-theme="dark"] select,
+body[data-theme="dark"] select option {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+}
+
+body[data-theme="light"] select,
+body[data-theme="light"] select option {
+  background-color: var(--input-bg) !important;
+  color: var(--text-color) !important;
+}
+
+/* Анимация стрелки вниз */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
